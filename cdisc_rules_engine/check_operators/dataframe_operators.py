@@ -884,8 +884,8 @@ class DataframeType(BaseType):
     def split_parts_have_equal_length(self, other_value: dict):
         """
         Splits string values by a separator and checks if both parts have equal length.
-        Used for validating interval date/time formats where completeness must match
-        on both sides of the separator (e.g., "2003-12-15T10:00/2003-12-15T10:30").
+        Generic string comparison operator useful for validating paired data formats
+        where both parts must have the same level of detail or precision.
         
         Parameters:
             target: Column name to check
