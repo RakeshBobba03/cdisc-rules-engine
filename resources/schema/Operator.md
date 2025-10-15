@@ -391,6 +391,36 @@ Length comparison
 
 Complement of `has_equal_length`
 
+### split_parts_have_equal_length
+
+Splits a string by a separator and checks if both parts have equal length. Used for validating interval formats where both parts must have the same level of completeness (e.g., date/time intervals).
+
+Parameters:
+- `separator`: The delimiter to split on (default: "/")
+
+> Check that interval date/time parts have equal length
+
+```yaml
+- name: --DTC
+  operator: split_parts_have_equal_length
+  separator: "/"
+```
+
+Examples:
+- `2003-12-15T10:00/2003-12-15T10:30` → True (both 16 characters)
+- `2003-12-01/2003-12-10` → True (both 10 characters)
+- `2003-12-15T10:00/2003-12-15T10:30:15` → False (16 vs 19 characters)
+
+### split_parts_have_not_equal_length
+
+Complement of `split_parts_have_equal_length`. Returns True when parts have different lengths (indicates a violation).
+
+```yaml
+- name: --DTC
+  operator: split_parts_have_not_equal_length
+  separator: "/"
+```
+
 ## Date
 
 Date and time specific operations for comparing dates, validating date completeness, checking date formats, and validating ISO-8601 durations.
